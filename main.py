@@ -13,7 +13,7 @@ app = FastAPI(title="AlphaAgents AI", version="2.0.0")
 
 class AnalysisRequest(BaseModel):
     ticker: str = Field(min_length=1, max_length=30)
-    horizon: int = Field(default=5, pattern=None)
+    horizon: int = Field(default=5)
     period: str = "5y"
 
 @app.get("/", response_class=HTMLResponse)
